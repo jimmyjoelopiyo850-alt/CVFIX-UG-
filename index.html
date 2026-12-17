@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build a clean, ATS-friendly CV for Ugandan and international job applications.">
+  <title>CVFIX-UG | CV Builder</title>
+  <style>
+    :root{font-family:Arial,Helvetica,sans-serif;color:#202a33;background:#f1f4f6;font-synthesis:none;text-rendering:optimizeLegibility;--navy:#173650;--blue:#276b91;--line:#d8e0e5;--muted:#586670;--white:#fff}
+    *{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}.topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;background:#fff;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800}.brand strong,.brand small{display:block}.brand small{margin-top:3px;color:var(--muted);font-size:12px}.primary,.add,.remove{border:0;border-radius:6px;cursor:pointer;font-weight:700}.primary{padding:11px 15px;background:var(--navy);color:#fff}.primary:hover{background:#234d6d}.workspace{display:grid;grid-template-columns:minmax(320px,440px) minmax(0,1fr);height:calc(100vh - 65px)}.editor{overflow:auto;background:#fff;border-right:1px solid var(--line)}.form-section{padding:20px 22px;border-bottom:1px solid var(--line)}h2{font-size:16px;color:var(--navy)}.form-section>h2,.section-head h2{margin:0 0 15px}.section-head{display:flex;align-items:center;justify-content:space-between}.section-head h2{margin:0}.add{padding:7px 10px;background:#eaf1f5;color:var(--navy)}.add:hover{background:#dce9f0}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}label{display:block;margin-bottom:12px;color:#46545e;font-size:12px;font-weight:700}input,textarea{display:block;width:100%;margin-top:6px;padding:9px 10px;border:1px solid #c9d3da;border-radius:5px;color:#202a33;background:#fff;font-weight:400}textarea{resize:vertical;line-height:1.45}input:focus,textarea:focus,button:focus-visible{outline:2px solid #79aeca;outline-offset:2px}.item{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:7px;background:#fafbfc}.item:first-child{margin-top:0}.remove{padding:5px 0;background:none;color:#963c3c;font-size:12px}.preview-pane{overflow:auto;padding:28px;display:flex;justify-content:center;align-items:flex-start}.paper{width:210mm;min-height:297mm;padding:18mm 17mm;background:#fff;box-shadow:0 4px 22px #1c34451c;font-size:10pt;line-height:1.45}.cv-header{text-align:center;padding-bottom:12px;border-bottom:2px solid var(--navy)}.cv-header h1{margin:0;color:var(--navy);font-size:24pt;letter-spacing:.3px}.cv-header .role{margin:4px 0 8px;color:var(--blue);font-size:12pt;font-weight:700}.contact{display:flex;flex-wrap:wrap;justify-content:center;color:#46545e}.contact span{padding:0 8px;border-right:1px solid #aeb8bf}.contact span:last-child{border:0}.cv-section{margin-top:14px}.cv-section h2{margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid #aab5bc;font-size:11pt;letter-spacing:.6px;text-transform:uppercase}.cv-section p{margin:0;white-space:pre-line}.entry{margin:0 0 10px}.entry:last-child{margin-bottom:0}.entry-head{display:flex;justify-content:space-between;gap:14px}.entry-title strong,.entry-title span,.entry-meta span{display:block}.entry-title span,.entry-meta{color:#4d5962}.entry-meta{min-width:135px;text-align:right}.entry ul{margin:4px 0 0;padding-left:18px}.skills{display:flex;flex-wrap:wrap;gap:4px 17px}.skills span:before{content:'• ';color:var(--blue)}[hidden]{display:none!important}.hint{margin:10px 0 0;color:var(--muted);font-size:12px}
+    @media(max-width:900px){.workspace{display:flex;flex-direction:column;height:auto}.editor{overflow:visible;border-right:0}.preview-pane{padding:18px 10px}.paper{width:100%;min-height:0;padding:24px}}
+    @media(max-width:520px){.topbar{padding:10px 12px}.brand small{display:none}.primary{max-width:145px;padding:9px 10px;font-size:12px}.form-section{padding:18px 14px}.field-grid{grid-template-columns:1fr}.entry-head{flex-direction:column;gap:2px}.entry-meta{text-align:left}}
+    @media print{@page{size:A4;margin:0}html,body{width:210mm;min-height:297mm;background:#fff}.topbar,.editor{display:none!important}.workspace{display:block;height:auto}.preview-pane{display:block;overflow:visible;padding:0}.paper{width:210mm;min-height:297mm;margin:0;padding:18mm 17mm;box-shadow:none}.cv-section,.entry{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">CV</span><div><strong>CVFIX-UG</strong><small>Professional CV Builder</small></div></div>
+    <button class="primary" id="printButton" type="button">Download / Print PDF</button>
+  </header>
+  <main class="workspace">
+    <aside class="editor" aria-label="CV editor">
+      <form id="cvForm" autocomplete="on">
+        <section class="form-section">
+          <h2>Personal information</h2>
+          <div class="field-grid">
+            <label>Full name<input name="name" placeholder="e.g. Alex Mukasa" autocomplete="name"></label>
+            <label>Professional title<input name="title" placeholder="e.g. Operations Assistant"></label>
+            <label>Email<input name="email" type="email" placeholder="name@example.com" autocomplete="email"></label>
+            <label>Phone<input name="phone" type="tel" placeholder="e.g. +256 700 000 000" autocomplete="tel"></label>
+            <label>Location<input name="location" placeholder="e.g. Kampala, Uganda" autocomplete="address-level2"></label>
+            <label>Website / LinkedIn<input name="website" placeholder="e.g. linkedin.com/in/name"></label>
+          </div>
+          <label>Professional summary<textarea name="summary" rows="5" placeholder="Write a concise summary of your experience and strengths."></textarea></label>
+        </section>
+        <section class="form-section">
+          <div class="section-head"><h2>Work experience</h2><button class="add" type="button" data-add="experience">+ Add</button></div>
+          <div id="experienceList"></div>
+        </section>
+        <section class="form-section">
+          <div class="section-head"><h2>Education</h2><button class="add" type="button" data-add="education">+ Add</button></div>
+          <div id="educationList"></div>
+        </section>
+        <section class="form-section">
+          <h2>Skills</h2>
+          <label>Enter one skill per line (commas also work)<textarea name="skills" rows="4" placeholder="Communication&#10;Microsoft Office&#10;Project management"></textarea></label>
+          <p class="hint">Your information stays in this browser session; it is not sent to a server.</p>
+        </section>
+      </form>
+    </aside>
+    <section class="preview-pane" aria-label="Live CV preview">
+      <article class="paper" id="cvPreview">
+        <header class="cv-header"><h1 id="outName">Your Name</h1><p class="role" id="outTitle"></p><div class="contact" id="outContact"></div></header>
+        <main>
+          <section class="cv-section" id="summarySection" hidden><h2>Professional Summary</h2><p id="outSummary"></p></section>
+          <section class="cv-section" id="experienceSection" hidden><h2>Work Experience</h2><div id="outExperience"></div></section>
+          <section class="cv-section" id="educationSection" hidden><h2>Education</h2><div id="outEducation"></div></section>
+          <section class="cv-section" id="skillsSection" hidden><h2>Skills</h2><div class="skills" id="outSkills"></div></section>
+        </main>
+      </article>
+    </section>
+  </main>
+  <script>
+    const form=document.getElementById('cvForm');
+    const experienceList=document.getElementById('experienceList');
+    const educationList=document.getElementById('educationList');
+    const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const field=(label,name,placeholder='')=>`<label>${label}<input name="${name}" placeholder="${placeholder}"></label>`;
+    function makeEntry(type){
+      const item=document.createElement('div');item.className='item';item.dataset.entry=type;
+      if(type==='experience')item.innerHTML=`<div class="field-grid">${field('Job title','jobTitle','e.g. Sales Officer')}${field('Company','company','e.g. Company Ltd')}${field('Location','workLocation','Kampala, Uganda')}${field('Dates','workDates','2022 – Present')}</div><label>Key responsibilities and achievements<textarea name="description" rows="4" placeholder="Enter one achievement or responsibility per line."></textarea></label><button class="remove" type="button">Remove this experience</button>`;
+      else item.innerHTML=`<div class="field-grid">${field('Qualification','qualification','e.g. Bachelor of Arts')}${field('Institution','institution','e.g. Makerere University')}${field('Location','schoolLocation','Kampala, Uganda')}${field('Dates','schoolDates','2019 – 2022')}</div><button class="remove" type="button">Remove this education</button>`;
+      return item;
+    }
+    function value(name){return form.elements[name]?.value.trim()||''}
+    function setSection(id,hasContent){document.getElementById(id).hidden=!hasContent}
+    function updatePreview(){
+      document.getElementById('outName').textContent=value('name')||'Your Name';
+      document.getElementById('outTitle').textContent=value('title');
+      document.getElementById('outSummary').textContent=value('summary');
+      setSection('summarySection',Boolean(value('summary')));
+      const contacts=['email','phone','location','website'].map(value).filter(Boolean);
+      document.getElementById('outContact').innerHTML=contacts.map(text=>`<span>${escapeHTML(text)}</span>`).join('');
+      const experiences=[...experienceList.querySelectorAll('[data-entry="experience"]')].map(item=>{
+        const get=name=>item.querySelector(`[name="${name}"]`).value.trim();
+        const data={title:get('jobTitle'),company:get('company'),location:get('workLocation'),dates:get('workDates'),description:get('description')};
+        return Object.values(data).some(Boolean)?data:null;
+      }).filter(Boolean);
+      document.getElementById('outExperience').innerHTML=experiences.map(item=>{
+        const bullets=item.description.split(/\r?\n/).map(line=>line.replace(/^[-•]\s*/, '').trim()).filter(Boolean);
+        return `<article class="entry"><div class="entry-head"><div class="entry-title"><strong>${escapeHTML(item.title)}</strong><span>${escapeHTML(item.company)}</span></div><div class="entry-meta"><span>${escapeHTML(item.dates)}</span><span>${escapeHTML(item.location)}</span></div></div>${bullets.length?`<ul>${bullets.map(line=>`<li>${escapeHTML(line)}</li>`).join('')}</ul>`:''}</article>`;
+      }).join('');
+      setSection('experienceSection',experiences.length>0);
+      const education=[...educationList.querySelectorAll('[data-entry="education"]')].map(item=>{
+        const get=name=>item.querySelector(`[name="${name}"]`).value.trim();
+        const data={qualification:get('qualification'),institution:get('institution'),location:get('schoolLocation'),dates:get('schoolDates')};
+        return Object.values(data).some(Boolean)?data:null;
+      }).filter(Boolean);
+      document.getElementById('outEducation').innerHTML=education.map(item=>`<article class="entry"><div class="entry-head"><div class="entry-title"><strong>${escapeHTML(item.qualification)}</strong><span>${escapeHTML(item.institution)}</span></div><div class="entry-meta"><span>${escapeHTML(item.dates)}</span><span>${escapeHTML(item.location)}</span></div></div></article>`).join('');
+      setSection('educationSection',education.length>0);
+      const skills=value('skills').split(/[\n,;]/).map(skill=>skill.trim()).filter(Boolean);
+      document.getElementById('outSkills').innerHTML=skills.map(skill=>`<span>${escapeHTML(skill)}</span>`).join('');
+      setSection('skillsSection',skills.length>0);
+    }
+    document.querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>{
+      const type=button.dataset.add;const container=type==='experience'?experienceList:educationList;
+      const item=makeEntry(type);container.appendChild(item);item.querySelector('input').focus();updatePreview();
+    }));
+    form.addEventListener('input',updatePreview);
+    form.addEventListener('click',event=>{
+      const remove=event.target.closest('.remove');if(remove){remove.closest('[data-entry]').remove();updatePreview()}
+    });
+    document.getElementById('printButton').addEventListener('click',()=>window.print());
+    experienceList.appendChild(makeEntry('experience'));
+    educationList.appendChild(makeEntry('education'));
+    updatePreview();
+  </script>
+</body>
+</html>
